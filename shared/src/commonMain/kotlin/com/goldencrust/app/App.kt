@@ -30,18 +30,6 @@ private fun AppContent() {
     val prefs = remember { AppPreferences() }
     val mainViewModel = koinViewModel<MainViewModel>()
 
-    LaunchedEffect(Unit) {
-        val storage = KoinPlatform.getKoin().get<TokenStorage>()
-        val existing = storage.load()
-        if (existing == null) {
-            storage.save(AuthTokens("dbg-access", "dbg-refresh", 1L))
-            log.i { "SMOKE: saved" }
-        } else {
-            log.i { "SMOKE: found after restart, refresh=${existing.refreshToken}" }
-            storage.clear()
-            log.i { "SMOKE: cleared, load() = ${storage.load()}" }
-        }
-    }
     val backStack = rememberNavBackStack(navSavedStateConfig, mainViewModel.startRoute)
 
     var darkOverride by remember { mutableStateOf(prefs.darkTheme) }

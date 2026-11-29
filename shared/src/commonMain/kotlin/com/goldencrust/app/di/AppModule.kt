@@ -47,5 +47,5 @@ val appModule = module {
 
     viewModel { OnboardingViewModel(get()) }
     viewModel { MainViewModel(get()) }
-    viewModel { LoginViewModel(get(), get()) }
+    viewModel { LoginViewModel(get(), get(), get()) }
 }

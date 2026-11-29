@@ -9,4 +9,5 @@ data class LoginState(
     val usernameError: UsernameError? = null,
     val passwordError: PasswordError? = null,
     val isPasswordVisible: Boolean = false,
+    val isLoading: Boolean = false,
 )

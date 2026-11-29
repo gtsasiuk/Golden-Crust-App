@@ -14,8 +14,8 @@
     <string name="onboarding_start">Почати</string>
     <string name="login_title">З поверненням</string>
     <string name="login_subtitle">Увійдіть, щоб замовити свіжу піцу з доставкою у Чернівцях.</string>
-    <string name="login_username_label">Логін</string>
-    <string name="login_username_hint">Ваш логін</string>
+    <string name="login_username_label">Логін або email</string>
+    <string name="login_username_hint">Ваш логін або email</string>
     <string name="login_password_label">Пароль</string>
     <string name="login_password_hint">Ваш пароль</string>
     <string name="login_forgot">Забули пароль?</string>
@@ -24,9 +24,17 @@
     <string name="login_register">Зареєструватися</string>
     <string name="login_show_password">Показати пароль</string>
     <string name="login_hide_password">Сховати пароль</string>
-    <string name="error_username_empty">Введіть логін</string>
-    <string name="error_username_short">Логін має містити щонайменше 3 символи</string>
+    <string name="error_username_empty">Введіть логін або email</string>
+    <string name="error_username_short">Має містити щонайменше 3 символи</string>
     <string name="error_password_empty">Введіть пароль</string>
-    <string name="error_password_short">Пароль має містити щонайменше 6 символів</string>
-    <string name="login_wide_tagline">Fresh pizza from the oven, straight to your door.</string>
+    <string name="login_wide_tagline">Свіжа піца з печі просто до ваших дверей.</string>
+
+    <string name="error_auth_invalid_credentials">Невірний логін або пароль</string>
+    <string name="error_auth_email_not_confirmed">Email ще не підтверджено. Підтвердіть його, щоб увійти</string>
+    <string name="error_auth_account_locked">Забагато невдалих спроб. Акаунт заблоковано, спробуйте через 15 хвилин</string>
+    <string name="error_auth_invalid_input">Перевірте введені дані</string>
+    <string name="error_auth_session_expired">Сесія завершилась. Увійдіть знову</string>
+    <string name="error_auth_network">Немає з\'єднання із сервером. Перевірте інтернет</string>
+    <string name="error_auth_server">Сервер тимчасово недоступний. Спробуйте пізніше</string>
+    <string name="error_auth_unknown">Щось пішло не так. Спробуйте ще раз</string>
 </resources>

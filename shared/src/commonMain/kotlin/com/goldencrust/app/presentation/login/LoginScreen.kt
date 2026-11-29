@@ -9,7 +9,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
-import androidx.compose.ui.focus.FocusManager
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -30,6 +29,9 @@ import com.goldencrust.app.presentation.ui.ObserveEvents
 import com.goldencrust.app.presentation.ui.WindowLayout
 import com.goldencrust.app.presentation.ui.rememberWindowLayout
 import goldencrustapp.shared.generated.resources.*
+import com.goldencrust.app.presentation.ui.toMessageRes
+import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -46,14 +48,21 @@ fun LoginScreen(
     viewModel: LoginViewModel = koinViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val snackbarHostState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
 
     ObserveEvents(viewModel.events) { event ->
         when (event) {
             LoginEvent.NavigateToHome -> onNavigateToHome()
+            is LoginEvent.ShowError -> scope.launch {
+                val message = getString(event.error.toMessageRes())
+                snackbarHostState.currentSnackbarData?.dismiss()
+                snackbarHostState.showSnackbar(message)
+            }
         }
     }
 
-    LoginContent(state, viewModel::onAction, isDark, isUk, onToggleTheme, onToggleLanguage)
+    LoginContent(state, viewModel::onAction, isDark, isUk, onToggleTheme, onToggleLanguage, snackbarHostState)
 }
 
 @Composable
@@ -64,14 +73,24 @@ private fun LoginContent(
     isUk: Boolean,
     onToggleTheme: () -> Unit,
     onToggleLanguage: () -> Unit,
+    snackbarHostState: SnackbarHostState,
 ) {
     val isWide = rememberWindowLayout() == WindowLayout.Wide
 
     Surface(color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
-        if (isWide) {
-            LoginWide(state, onAction, isDark, isUk, onToggleTheme, onToggleLanguage)
-        } else {
-            LoginCompact(state, onAction, isDark, isUk, onToggleTheme, onToggleLanguage)
+        Box(Modifier.fillMaxSize()) {
+            if (isWide) {
+                LoginWide(state, onAction, isDark, isUk, onToggleTheme, onToggleLanguage)
+            } else {
+                LoginCompact(state, onAction, isDark, isUk, onToggleTheme, onToggleLanguage)
+            }
+            SnackbarHost(
+                hostState = snackbarHostState,
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .safeDrawingPadding()
+                    .padding(16.dp),
+            )
         }
     }
 }
@@ -250,7 +269,15 @@ private fun LoginFormBody(
             },
             modifier = Modifier.fillMaxWidth().height(52.dp),
         ) {
-            Text(stringResource(Res.string.login_sign_in), style = MaterialTheme.typography.labelLarge)
+            if (state.isLoading) {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(22.dp),
+                    strokeWidth = 2.dp,
+                    color = MaterialTheme.colorScheme.onPrimary,
+                )
+            } else {
+                Text(stringResource(Res.string.login_sign_in), style = MaterialTheme.typography.labelLarge)
+            }
         }
     }
 }
@@ -345,6 +372,5 @@ private fun UsernameError.toMessage(): String = stringResource(
 private fun PasswordError.toMessage(): String = stringResource(
     when (this) {
         PasswordError.Empty -> Res.string.error_password_empty
-        PasswordError.TooShort -> Res.string.error_password_short
     }
 )
