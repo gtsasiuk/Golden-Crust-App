@@ -1,14 +1,19 @@
 package com.goldencrust.app.di
 
-import com.goldencrust.app.data.auth.KSafeTokenStorage
-import com.goldencrust.app.data.onboarding.OnboardingRepositoryImpl
-import com.goldencrust.app.domain.auth.TokenStorage
 import com.goldencrust.app.data.auth.AuthApi
+import com.goldencrust.app.data.auth.AuthRepositoryImpl
+import com.goldencrust.app.data.auth.KSafeTokenStorage
 import com.goldencrust.app.data.network.API_CLIENT
 import com.goldencrust.app.data.network.AUTH_CLIENT
 import com.goldencrust.app.data.network.createApiHttpClient
 import com.goldencrust.app.data.network.createAuthHttpClient
+import com.goldencrust.app.data.onboarding.OnboardingRepositoryImpl
+import com.goldencrust.app.domain.auth.AuthRepository
 import com.goldencrust.app.domain.auth.SessionEvents
+import com.goldencrust.app.domain.auth.TokenStorage
+import com.goldencrust.app.domain.auth.login.LoginUseCase
+import com.goldencrust.app.domain.auth.logout.LogoutUseCase
+import com.goldencrust.app.domain.auth.session.IsLoggedInUseCase
 import com.goldencrust.app.domain.auth.validate.ValidatePasswordUseCase
 import com.goldencrust.app.domain.auth.validate.ValidateUsernameUseCase
 import com.goldencrust.app.domain.onboarding.OnboardingRepository
@@ -24,16 +29,21 @@ import org.koin.dsl.module
 val appModule = module {
     single<Settings> { Settings() }
     single<OnboardingRepository> { OnboardingRepositoryImpl(get()) }
+
     single<TokenStorage> { KSafeTokenStorage(get()) }
     single { SessionEvents() }
     single(AUTH_CLIENT) { createAuthHttpClient() }
     single { AuthApi(get(AUTH_CLIENT)) }
     single(API_CLIENT) { createApiHttpClient(get(), get(), get()) }
+    single<AuthRepository> { AuthRepositoryImpl(get(), get(), get(API_CLIENT)) }
 
     factory { IsOnboardingCompletedUseCase(get()) }
     factory { SetOnboardingCompletedUseCase(get()) }
     factory { ValidateUsernameUseCase() }
     factory { ValidatePasswordUseCase() }
+    factory { LoginUseCase(get()) }
+    factory { LogoutUseCase(get()) }
+    factory { IsLoggedInUseCase(get()) }
 
     viewModel { OnboardingViewModel(get()) }
     viewModel { MainViewModel(get()) }

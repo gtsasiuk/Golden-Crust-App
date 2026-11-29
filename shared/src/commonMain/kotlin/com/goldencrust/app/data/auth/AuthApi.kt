@@ -54,6 +54,16 @@ class AuthApi(private val client: HttpClient) {
         response.toApiResult()
     }
 
+    suspend fun logout(accessToken: String, refreshToken: String) = authCall {
+        val response = client.post("/api/auth/logout") {
+            header(HttpHeaders.Authorization, "Bearer $accessToken")
+            header(HttpHeaders.Cookie, renderCookieHeader(Cookie(REFRESH_COOKIE, refreshToken)))
+        }
+        if (!response.status.isSuccess()) {
+            throw response.toAuthException(on401 = AuthError.SessionExpired)
+        }
+    }
+
     private suspend fun HttpResponse.toApiResult(): AuthApiResult {
         val body = body<AuthResponseDto>()
 

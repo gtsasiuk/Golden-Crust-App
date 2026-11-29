@@ -15,3 +15,5 @@ class AuthException(
     val error: AuthError,
     cause: Throwable? = null,
 ) : Exception("Auth error: $error", cause)
+
+fun Throwable.toAuthError(): AuthError = (this as? AuthException)?.error ?: AuthError.Unknown
