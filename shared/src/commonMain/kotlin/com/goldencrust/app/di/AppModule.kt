@@ -1,6 +1,8 @@
 package com.goldencrust.app.di
 
+import com.goldencrust.app.data.auth.KSafeTokenStorage
 import com.goldencrust.app.data.onboarding.OnboardingRepositoryImpl
+import com.goldencrust.app.domain.auth.TokenStorage
 import com.goldencrust.app.domain.auth.validate.ValidatePasswordUseCase
 import com.goldencrust.app.domain.auth.validate.ValidateUsernameUseCase
 import com.goldencrust.app.domain.onboarding.OnboardingRepository
@@ -16,6 +18,7 @@ import org.koin.dsl.module
 val appModule = module {
     single<Settings> { Settings() }
     single<OnboardingRepository> { OnboardingRepositoryImpl(get()) }
+    single<TokenStorage> { KSafeTokenStorage(get()) }
 
     factory { IsOnboardingCompletedUseCase(get()) }
     factory { SetOnboardingCompletedUseCase(get()) }

@@ -6,13 +6,13 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import co.touchlab.kermit.Logger
 import com.goldencrust.app.config.AppPreferences
 import com.goldencrust.app.config.LocalAppLocale
-import com.goldencrust.app.di.appModule
+import com.goldencrust.app.domain.auth.AuthTokens
+import com.goldencrust.app.domain.auth.TokenStorage
 import com.goldencrust.app.di.initKoin
 import com.goldencrust.app.presentation.main.MainViewModel
 import com.goldencrust.app.presentation.navigation.AppNavigation
 import com.goldencrust.app.presentation.navigation.navSavedStateConfig
 import com.goldencrust.app.presentation.ui.theme.GoldenCrustTheme
-import org.koin.compose.KoinApplication
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.mp.KoinPlatform
 
@@ -22,7 +22,6 @@ private val log = Logger.withTag("App")
 fun App() {
     remember { KoinPlatform.getKoinOrNull() ?: initKoin().koin }
 
-
     AppContent()
 }
 
@@ -31,6 +30,18 @@ private fun AppContent() {
     val prefs = remember { AppPreferences() }
     val mainViewModel = koinViewModel<MainViewModel>()
 
+    LaunchedEffect(Unit) {
+        val storage = KoinPlatform.getKoin().get<TokenStorage>()
+        val existing = storage.load()
+        if (existing == null) {
+            storage.save(AuthTokens("dbg-access", "dbg-refresh", 1L))
+            log.i { "SMOKE: saved" }
+        } else {
+            log.i { "SMOKE: found after restart, refresh=${existing.refreshToken}" }
+            storage.clear()
+            log.i { "SMOKE: cleared, load() = ${storage.load()}" }
+        }
+    }
     val backStack = rememberNavBackStack(navSavedStateConfig, mainViewModel.startRoute)
 
     var darkOverride by remember { mutableStateOf(prefs.darkTheme) }
