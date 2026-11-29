@@ -1,16 +1,11 @@
 package com.goldencrust.app.presentation.navigation
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
 import androidx.savedstate.serialization.SavedStateConfiguration
+import com.goldencrust.app.presentation.home.HomeScreen
 import com.goldencrust.app.presentation.login.LoginScreen
 import com.goldencrust.app.presentation.onboarding.OnboardingScreen
 import kotlinx.serialization.modules.SerializersModule
@@ -33,6 +28,8 @@ fun AppNavigation(
     isUk: Boolean,
     onToggleTheme: () -> Unit,
     onToggleLanguage: () -> Unit,
+    sessionExpiredNotice: Boolean,
+    onSessionNoticeShown: () -> Unit,
 ) {
     NavDisplay(
         backStack = backStack,
@@ -44,7 +41,7 @@ fun AppNavigation(
                     isUk = isUk,
                     onToggleTheme = onToggleTheme,
                     onToggleLanguage = onToggleLanguage,
-                    onNavigateToLogin = { backStack[backStack.lastIndex] = Route.Login },
+                    onNavigateToLogin = { backStack.replaceAllWith(Route.Login) },
                 )
             }
             entry<Route.Login> {
@@ -53,11 +50,15 @@ fun AppNavigation(
                     isUk = isUk,
                     onToggleTheme = onToggleTheme,
                     onToggleLanguage = onToggleLanguage,
-                    onNavigateToHome = { backStack[backStack.lastIndex] = Route.Home },
+                    onNavigateToHome = { backStack.replaceAllWith(Route.Home) },
+                    sessionExpiredNotice = sessionExpiredNotice,
+                    onSessionNoticeShown = onSessionNoticeShown,
                 )
             }
             entry<Route.Home> {
-                Surface(Modifier.fillMaxSize()) { Box(contentAlignment = Alignment.Center) { Text("Home") } }
+                HomeScreen(
+                    onNavigateToLogin = { backStack.replaceAllWith(Route.Login) },
+                )
             }
         },
     )

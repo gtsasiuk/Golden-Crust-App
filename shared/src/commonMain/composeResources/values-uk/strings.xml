@@ -28,6 +28,9 @@
     <string name="error_username_short">Має містити щонайменше 3 символи</string>
     <string name="error_password_empty">Введіть пароль</string>
     <string name="login_wide_tagline">Свіжа піца з печі просто до ваших дверей.</string>
+    <string name="home_title">Головна</string>
+    <string name="home_placeholder">Тут з\'являться меню та замовлення</string>
+    <string name="home_logout">Вийти</string>
 
     <string name="error_auth_invalid_credentials">Невірний логін або пароль</string>
     <string name="error_auth_email_not_confirmed">Email ще не підтверджено. Підтвердіть його, щоб увійти</string>

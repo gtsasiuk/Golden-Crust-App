@@ -28,6 +28,9 @@
     <string name="error_username_short">Must be at least 3 characters</string>
     <string name="error_password_empty">Enter your password</string>
     <string name="login_wide_tagline">Fresh pizza from the oven, straight to your door.</string>
+    <string name="home_title">Home</string>
+    <string name="home_placeholder">Menu and orders will appear here</string>
+    <string name="home_logout">Log out</string>
 
     <string name="error_auth_invalid_credentials">Incorrect username or password</string>
     <string name="error_auth_email_not_confirmed">Your email is not confirmed yet. Confirm it to sign in</string>

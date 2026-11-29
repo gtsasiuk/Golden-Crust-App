@@ -28,6 +28,7 @@ import com.goldencrust.app.presentation.ui.GoldenCrustLogo
 import com.goldencrust.app.presentation.ui.ObserveEvents
 import com.goldencrust.app.presentation.ui.WindowLayout
 import com.goldencrust.app.presentation.ui.rememberWindowLayout
+import com.goldencrust.app.domain.auth.AuthError
 import goldencrustapp.shared.generated.resources.*
 import com.goldencrust.app.presentation.ui.toMessageRes
 import kotlinx.coroutines.launch
@@ -45,11 +46,21 @@ fun LoginScreen(
     onToggleTheme: () -> Unit,
     onToggleLanguage: () -> Unit,
     onNavigateToHome: () -> Unit,
+    sessionExpiredNotice: Boolean = false,
+    onSessionNoticeShown: () -> Unit = {},
     viewModel: LoginViewModel = koinViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
+
+    LaunchedEffect(sessionExpiredNotice) {
+        if (sessionExpiredNotice) {
+            val message = getString(AuthError.SessionExpired.toMessageRes())
+            onSessionNoticeShown()
+            scope.launch { snackbarHostState.showSnackbar(message) }
+        }
+    }
 
     ObserveEvents(viewModel.events) { event ->
         when (event) {
