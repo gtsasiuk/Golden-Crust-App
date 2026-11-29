@@ -3,6 +3,12 @@ package com.goldencrust.app.di
 import com.goldencrust.app.data.auth.KSafeTokenStorage
 import com.goldencrust.app.data.onboarding.OnboardingRepositoryImpl
 import com.goldencrust.app.domain.auth.TokenStorage
+import com.goldencrust.app.data.auth.AuthApi
+import com.goldencrust.app.data.network.API_CLIENT
+import com.goldencrust.app.data.network.AUTH_CLIENT
+import com.goldencrust.app.data.network.createApiHttpClient
+import com.goldencrust.app.data.network.createAuthHttpClient
+import com.goldencrust.app.domain.auth.SessionEvents
 import com.goldencrust.app.domain.auth.validate.ValidatePasswordUseCase
 import com.goldencrust.app.domain.auth.validate.ValidateUsernameUseCase
 import com.goldencrust.app.domain.onboarding.OnboardingRepository
@@ -19,6 +25,10 @@ val appModule = module {
     single<Settings> { Settings() }
     single<OnboardingRepository> { OnboardingRepositoryImpl(get()) }
     single<TokenStorage> { KSafeTokenStorage(get()) }
+    single { SessionEvents() }
+    single(AUTH_CLIENT) { createAuthHttpClient() }
+    single { AuthApi(get(AUTH_CLIENT)) }
+    single(API_CLIENT) { createApiHttpClient(get(), get(), get()) }
 
     factory { IsOnboardingCompletedUseCase(get()) }
     factory { SetOnboardingCompletedUseCase(get()) }
