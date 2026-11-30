@@ -57,6 +57,10 @@ fun AppNavigation(
             }
             entry<Route.Home> {
                 HomeScreen(
+                    isDark = isDark,
+                    isUk = isUk,
+                    onToggleTheme = onToggleTheme,
+                    onToggleLanguage = onToggleLanguage,
                     onNavigateToLogin = { backStack.replaceAllWith(Route.Login) },
                 )
             }

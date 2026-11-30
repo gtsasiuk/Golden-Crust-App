@@ -25,6 +25,7 @@ import com.goldencrust.app.presentation.home.HomeViewModel
 import com.goldencrust.app.presentation.onboarding.OnboardingViewModel
 import com.goldencrust.app.data.menu.MenuApi
 import com.goldencrust.app.data.menu.MenuRepositoryImpl
+import com.goldencrust.app.domain.menu.GetMenuItemUseCase
 import com.goldencrust.app.domain.menu.GetMenuPageUseCase
 import com.goldencrust.app.domain.menu.MenuRepository
 import com.goldencrust.app.presentation.menu.MenuViewModel
@@ -53,10 +54,11 @@ val appModule = module {
     factory { LogoutUseCase(get()) }
     factory { IsLoggedInUseCase(get()) }
     factory { GetMenuPageUseCase(get()) }
+    factory { GetMenuItemUseCase(get()) }
 
     viewModel { OnboardingViewModel(get()) }
     viewModel { MainViewModel(get(), get()) }
     viewModel { HomeViewModel(get()) }
     viewModel { LoginViewModel(get(), get(), get()) }
-    viewModel { MenuViewModel(get()) }
+    viewModel { MenuViewModel(get(), get()) }
 }

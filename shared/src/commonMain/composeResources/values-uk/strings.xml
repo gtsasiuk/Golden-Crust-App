@@ -36,6 +36,11 @@
     <string name="menu_retry">Повторити</string>
     <string name="menu_empty">Меню поки порожнє</string>
     <string name="menu_unavailable">Немає в наявності</string>
+    <string name="menu_back">Назад</string>
+    <string name="menu_select_hint">Оберіть страву, щоб побачити деталі</string>
+    <string name="menu_ingredients">Склад</string>
+    <string name="menu_weight">%1$d г</string>
+    <string name="menu_calories">%1$d ккал</string>
 
     <string name="error_auth_invalid_credentials">Невірний логін або пароль</string>
     <string name="error_auth_email_not_confirmed">Email ще не підтверджено. Підтвердіть його, щоб увійти</string>

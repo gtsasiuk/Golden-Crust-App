@@ -1,24 +1,20 @@
 package com.goldencrust.app.presentation.home
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.goldencrust.app.presentation.menu.MenuScreen
-import com.goldencrust.app.presentation.ui.GoldenCrustLogo
+import com.goldencrust.app.presentation.ui.AppTopBar
 import com.goldencrust.app.presentation.ui.ObserveEvents
 import goldencrustapp.shared.generated.resources.Res
 import goldencrustapp.shared.generated.resources.home_logout
@@ -27,6 +23,10 @@ import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun HomeScreen(
+    isDark: Boolean,
+    isUk: Boolean,
+    onToggleTheme: () -> Unit,
+    onToggleLanguage: () -> Unit,
     onNavigateToLogin: () -> Unit,
     viewModel: HomeViewModel = koinViewModel(),
 ) {
@@ -38,30 +38,41 @@ fun HomeScreen(
         }
     }
 
-    HomeContent(state, viewModel::onAction)
+    HomeContent(state, viewModel::onAction, isDark, isUk, onToggleTheme, onToggleLanguage)
 }
 
 @Composable
 private fun HomeContent(
     state: HomeState,
     onAction: (HomeAction) -> Unit,
+    isDark: Boolean,
+    isUk: Boolean,
+    onToggleTheme: () -> Unit,
+    onToggleLanguage: () -> Unit,
 ) {
     Surface(color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize().safeDrawingPadding()) {
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                GoldenCrustLogo(markHeight = 32.dp)
-                OutlinedButton(
-                    onClick = { onAction(HomeAction.Logout) },
-                    enabled = !state.isLoggingOut,
-                ) {
-                    Text(stringResource(Res.string.home_logout), style = MaterialTheme.typography.labelLarge)
-                }
-            }
-            MenuScreen(modifier = Modifier.weight(1f))
+            AppTopBar(
+                isDark = isDark,
+                isUk = isUk,
+                onToggleTheme = onToggleTheme,
+                onToggleLanguage = onToggleLanguage,
+                modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp),
+            )
+            MenuScreen(
+                modifier = Modifier.weight(1f),
+                headerActions = {
+                    TextButton(
+                        onClick = { onAction(HomeAction.Logout) },
+                        enabled = !state.isLoggingOut,
+                    ) {
+                        Text(
+                            stringResource(Res.string.home_logout),
+                            style = MaterialTheme.typography.labelLarge,
+                        )
+                    }
+                },
+            )
         }
     }
 }

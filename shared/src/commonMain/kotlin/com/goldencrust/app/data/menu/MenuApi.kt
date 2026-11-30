@@ -1,5 +1,6 @@
 package com.goldencrust.app.data.menu
 
+import com.goldencrust.app.data.menu.dto.MenuItemDetailDto
 import com.goldencrust.app.data.menu.dto.MenuItemDto
 import com.goldencrust.app.data.menu.dto.PagedDto
 import com.goldencrust.app.data.network.apiCall
@@ -16,6 +17,12 @@ class MenuApi(private val client: HttpClient) {
             parameter("page", page)
             parameter("pageSize", pageSize)
         }
+        if (!response.status.isSuccess()) throw response.toApiException()
+        response.body()
+    }
+
+    suspend fun getMenuItem(id: Long): MenuItemDetailDto = apiCall {
+        val response = client.get("/api/menu-items/$id")
         if (!response.status.isSuccess()) throw response.toApiException()
         response.body()
     }
