@@ -31,6 +31,11 @@
     <string name="home_title">Головна</string>
     <string name="home_placeholder">Тут з\'являться меню та замовлення</string>
     <string name="home_logout">Вийти</string>
+    <string name="menu_title">Меню</string>
+    <string name="menu_refresh">Оновити</string>
+    <string name="menu_retry">Повторити</string>
+    <string name="menu_empty">Меню поки порожнє</string>
+    <string name="menu_unavailable">Немає в наявності</string>
 
     <string name="error_auth_invalid_credentials">Невірний логін або пароль</string>
     <string name="error_auth_email_not_confirmed">Email ще не підтверджено. Підтвердіть його, щоб увійти</string>
@@ -40,4 +45,9 @@
     <string name="error_auth_network">Немає з\'єднання із сервером. Перевірте інтернет</string>
     <string name="error_auth_server">Сервер тимчасово недоступний. Спробуйте пізніше</string>
     <string name="error_auth_unknown">Щось пішло не так. Спробуйте ще раз</string>
+    <string name="error_api_unauthorized">Сесія завершилась. Увійдіть знову</string>
+    <string name="error_api_not_found">Нічого не знайдено</string>
+    <string name="error_api_network">Немає з\'єднання із сервером. Перевірте інтернет</string>
+    <string name="error_api_server">Сервер тимчасово недоступний. Спробуйте пізніше</string>
+    <string name="error_api_unknown">Щось пішло не так. Спробуйте ще раз</string>
 </resources>

@@ -27,6 +27,7 @@ import com.goldencrust.app.data.menu.MenuApi
 import com.goldencrust.app.data.menu.MenuRepositoryImpl
 import com.goldencrust.app.domain.menu.GetMenuPageUseCase
 import com.goldencrust.app.domain.menu.MenuRepository
+import com.goldencrust.app.presentation.menu.MenuViewModel
 import com.russhwolf.settings.Settings
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
@@ -57,4 +58,5 @@ val appModule = module {
     viewModel { MainViewModel(get(), get()) }
     viewModel { HomeViewModel(get()) }
     viewModel { LoginViewModel(get(), get(), get()) }
+    viewModel { MenuViewModel(get()) }
 }

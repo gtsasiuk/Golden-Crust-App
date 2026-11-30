@@ -12,3 +12,5 @@ class ApiException(
     val error: ApiError,
     cause: Throwable? = null,
 ) : Exception("Api error: $error", cause)
+
+fun Throwable.toApiError(): ApiError = (this as? ApiException)?.error ?: ApiError.Unknown
