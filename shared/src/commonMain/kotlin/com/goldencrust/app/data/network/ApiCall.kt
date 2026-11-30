@@ -26,3 +26,5 @@ internal suspend fun <T> apiCall(block: suspend () -> T): T = try {
 } catch (e: Exception) {
     throw ApiException(ApiError.Network, e)   // I/O, таймаут, DNS
 }
+
+fun Throwable.toApiError(): ApiError = (this as? ApiException)?.error ?: ApiError.Unknown

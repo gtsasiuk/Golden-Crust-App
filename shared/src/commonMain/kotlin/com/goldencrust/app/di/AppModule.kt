@@ -23,6 +23,10 @@ import com.goldencrust.app.presentation.login.LoginViewModel
 import com.goldencrust.app.presentation.main.MainViewModel
 import com.goldencrust.app.presentation.home.HomeViewModel
 import com.goldencrust.app.presentation.onboarding.OnboardingViewModel
+import com.goldencrust.app.data.menu.MenuApi
+import com.goldencrust.app.data.menu.MenuRepositoryImpl
+import com.goldencrust.app.domain.menu.GetMenuPageUseCase
+import com.goldencrust.app.domain.menu.MenuRepository
 import com.russhwolf.settings.Settings
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
@@ -37,6 +41,8 @@ val appModule = module {
     single { AuthApi(get(AUTH_CLIENT)) }
     single(API_CLIENT) { createApiHttpClient(get(), get(), get()) }
     single<AuthRepository> { AuthRepositoryImpl(get(), get(), get(API_CLIENT)) }
+    single { MenuApi(get(API_CLIENT)) }
+    single<MenuRepository> { MenuRepositoryImpl(get()) }
 
     factory { IsOnboardingCompletedUseCase(get()) }
     factory { SetOnboardingCompletedUseCase(get()) }
@@ -45,6 +51,7 @@ val appModule = module {
     factory { LoginUseCase(get()) }
     factory { LogoutUseCase(get()) }
     factory { IsLoggedInUseCase(get()) }
+    factory { GetMenuPageUseCase(get()) }
 
     viewModel { OnboardingViewModel(get()) }
     viewModel { MainViewModel(get(), get()) }
