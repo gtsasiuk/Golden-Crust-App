@@ -4,6 +4,7 @@ import androidx.room3.immediateTransaction
 import androidx.room3.useWriterConnection
 import co.touchlab.kermit.Logger
 import com.goldencrust.app.data.local.GoldenCrustDatabase
+import com.goldencrust.app.data.local.dao.FavoriteCategoryDao
 import com.goldencrust.app.data.local.dao.FavoriteDetailDao
 import com.goldencrust.app.data.local.dao.FavoriteImageDao
 import com.goldencrust.app.data.local.dao.FavoriteMenuItemDao
@@ -26,6 +27,7 @@ class FavoriteRepositoryImpl(
     private val itemDao: FavoriteMenuItemDao,
     private val detailDao: FavoriteDetailDao,
     private val imageDao: FavoriteImageDao,
+    private val categoryDao: FavoriteCategoryDao,
     private val api: MenuApi,
     private val nowMillis: () -> Long = { GMTDate().timestamp },
 ) : FavoriteRepository {
@@ -62,6 +64,7 @@ class FavoriteRepositoryImpl(
     private suspend fun save(dto: MenuItemDetailDto) {
         db.useWriterConnection { transactor ->
             transactor.immediateTransaction {
+                if (dto.categoryName.isNotBlank()) categoryDao.upsert(dto.toCategoryEntity())
                 itemDao.insert(dto.toItemEntity(addedAt = nowMillis()))
                 detailDao.insert(dto.toDetailEntity())
                 imageDao.deleteByMenuItemId(dto.id)

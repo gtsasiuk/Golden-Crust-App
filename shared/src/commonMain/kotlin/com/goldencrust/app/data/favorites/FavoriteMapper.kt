@@ -1,5 +1,6 @@
 package com.goldencrust.app.data.favorites
 
+import com.goldencrust.app.data.local.entity.FavoriteCategoryEntity
 import com.goldencrust.app.data.local.entity.FavoriteDetailEntity
 import com.goldencrust.app.data.local.entity.FavoriteImageEntity
 import com.goldencrust.app.data.local.entity.FavoriteMenuItemEntity
@@ -18,12 +19,17 @@ internal fun MenuItemDetailDto.toItemEntity(addedAt: Long) = FavoriteMenuItemEnt
     addedAt = addedAt,
 )
 
+internal fun MenuItemDetailDto.toCategoryEntity() = FavoriteCategoryEntity(
+    id = categoryId,
+    name = categoryName,
+)
+
 internal fun MenuItemDetailDto.toDetailEntity() = FavoriteDetailEntity(
     menuItemId = id,
-    categoryName = categoryName,
     description = description,
     ingredients = ingredients,
     weightGrams = weightGrams,
+    calories = calories,
 )
 
 internal fun MenuItemDetailDto.toImageEntities() = images.map {
@@ -37,8 +43,6 @@ internal fun MenuItemDetailDto.toImageEntities() = images.map {
 }
 
 // ---------- Relation -> Domain ----------
-// @Relation не гарантує порядок дітей, тому «головну» картинку вибираємо самі
-// (так само, як у MenuMapper для мережевих даних).
 internal fun combineFavorites(
     withDetail: List<FavoriteWithDetail>,
     withImages: List<FavoriteWithImages>,
@@ -50,13 +54,14 @@ internal fun combineFavorites(
         FavoriteItem(
             id = item.id,
             categoryId = item.categoryId,
-            categoryName = detail?.categoryName.orEmpty(),
+            categoryName = row.category?.name.orEmpty(),
             name = item.name,
             price = item.price,
             isAvailable = item.inStock,
             description = detail?.description,
             ingredients = detail?.ingredients,
             weightGrams = detail?.weightGrams,
+            calories = detail?.calories,
             imageUrl = imagesById[item.id].orEmpty()
                 .sortedWith(compareByDescending<FavoriteImageEntity> { it.isPrimary }.thenBy { it.sortOrder })
                 .firstOrNull()?.url,

@@ -95,6 +95,75 @@ class MigrationTest {
         }
     }
 
+    @Test
+    fun migrate3To4_movesCategoriesAndKeepsDetails() = runTest {
+        helper.createDatabase(3).useConnection { c ->
+            c.execSQL(
+                "INSERT INTO favorite_menu_items (id, categoryId, name, price, inStock, addedAt) VALUES " +
+                        "(1, 10, 'Margherita', 199.0, 1, 100), " +
+                        "(2, 11, 'Cola', 49.0, 1, 200), " +
+                        "(3, 10, 'Pepperoni', 229.0, 1, 300)"
+            )
+            c.execSQL(
+                "INSERT INTO favorite_details (menuItemId, categoryName, description, ingredients, weightGrams) VALUES " +
+                        "(1, 'Pizza', 'Classic', 'tomato, mozzarella', 450), " +
+                        "(2, 'Drinks', NULL, NULL, 500), " +
+                        "(3, 'Pizza', 'Spicy', 'salami', 480)"
+            )
+            c.execSQL(
+                "INSERT INTO favorite_images (id, menuItemId, url, isPrimary, sortOrder) " +
+                        "VALUES (100, 1, 'http://img/1.png', 1, 0)"
+            )
+        }
+
+        helper.runMigrationsAndValidate(4, listOf(MIGRATION_3_4)).useConnection { c ->
+            c.prepare("SELECT id, name FROM favorite_categories ORDER BY id").use { st ->
+                assertTrue(st.step())
+                assertEquals(10L, st.getLong(0))
+                assertEquals("Pizza", st.getText(1))
+                assertTrue(st.step())
+                assertEquals(11L, st.getLong(0))
+                assertEquals("Drinks", st.getText(1))
+                assertTrue(!st.step())
+            }
+
+            c.prepare(
+                "SELECT menuItemId, description, ingredients, weightGrams, calories " +
+                        "FROM favorite_details ORDER BY menuItemId"
+            ).use { st ->
+                assertTrue(st.step())
+                assertEquals(1L, st.getLong(0))
+                assertEquals("Classic", st.getText(1))
+                assertEquals("tomato, mozzarella", st.getText(2))
+                assertEquals(450L, st.getLong(3))
+                assertTrue(st.isNull(4))
+                assertTrue(st.step())
+                assertEquals(2L, st.getLong(0))
+                assertTrue(st.isNull(1))
+                assertTrue(st.step())
+                assertEquals(3L, st.getLong(0))
+                assertTrue(!st.step())
+            }
+
+            c.prepare(
+                "SELECT \"table\", \"on_delete\" FROM pragma_foreign_key_list('favorite_details')"
+            ).use { st ->
+                assertTrue(st.step())
+                assertEquals("favorite_menu_items", st.getText(0))
+                assertEquals("CASCADE", st.getText(1))
+            }
+
+            c.prepare("SELECT COUNT(*) FROM favorite_menu_items").use { st ->
+                assertTrue(st.step())
+                assertEquals(3L, st.getLong(0))
+            }
+            c.prepare("SELECT COUNT(*) FROM favorite_images").use { st ->
+                assertTrue(st.step())
+                assertEquals(1L, st.getLong(0))
+            }
+        }
+    }
+
 }
 
 private inline fun <T> SQLiteConnection.useConnection(

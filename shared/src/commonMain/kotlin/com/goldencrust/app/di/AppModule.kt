@@ -5,6 +5,7 @@ import com.goldencrust.app.data.auth.AuthRepositoryImpl
 import com.goldencrust.app.data.auth.KSafeTokenStorage
 import com.goldencrust.app.data.favorites.FavoriteRepositoryImpl
 import com.goldencrust.app.data.local.GoldenCrustDatabase
+import com.goldencrust.app.data.local.dao.FavoriteCategoryDao
 import com.goldencrust.app.data.local.dao.FavoriteDetailDao
 import com.goldencrust.app.data.local.dao.FavoriteImageDao
 import com.goldencrust.app.data.local.dao.FavoriteMenuItemDao
@@ -58,7 +59,8 @@ val appModule = module {
     single<FavoriteMenuItemDao> { get<GoldenCrustDatabase>().favoriteMenuItemDao() }
     single<FavoriteDetailDao> { get<GoldenCrustDatabase>().favoriteDetailDao() }
     single<FavoriteImageDao> { get<GoldenCrustDatabase>().favoriteImageDao() }
-    single<FavoriteRepository> { FavoriteRepositoryImpl(get(), get(), get(), get(), get()) }
+    single<FavoriteCategoryDao> { get<GoldenCrustDatabase>().favoriteCategoryDao() }
+    single<FavoriteRepository> { FavoriteRepositoryImpl(get(), get(), get(), get(), get(), get()) }
 
     factory { IsOnboardingCompletedUseCase(get()) }
     factory { SetOnboardingCompletedUseCase(get()) }
