@@ -31,10 +31,10 @@ interface FavoriteMenuItemDao {
     fun observeIds(): Flow<List<Long>>
 
     @Transaction
-    @Query("SELECT * FROM favorite_menu_items ORDER BY name")
+    @Query("SELECT * FROM favorite_menu_items ORDER BY addedAt DESC, name")
     fun observeFavoriteWithDetail(): Flow<List<FavoriteWithDetail>>
 
     @Transaction
-    @Query("SELECT * FROM favorite_menu_items ORDER BY name")
+    @Query("SELECT * FROM favorite_menu_items ORDER BY addedAt DESC, name")
     fun observeFavoriteWithImages(): Flow<List<FavoriteWithImages>>
 }

@@ -1,5 +1,6 @@
 package com.goldencrust.app.data.local
 
+import androidx.room3.AutoMigration
 import androidx.room3.ConstructedBy
 import androidx.room3.Database
 import androidx.room3.RoomDatabase
@@ -17,7 +18,10 @@ import com.goldencrust.app.data.local.entity.FavoriteMenuItemEntity
         FavoriteDetailEntity::class,
         FavoriteImageEntity::class,
     ],
-    version = 1,
+    version = 2,
+    autoMigrations = [
+        AutoMigration(from = 1, to = 2),
+    ],
 )
 @ConstructedBy(GoldenCrustDatabaseConstructor::class)
 abstract class GoldenCrustDatabase : RoomDatabase() {

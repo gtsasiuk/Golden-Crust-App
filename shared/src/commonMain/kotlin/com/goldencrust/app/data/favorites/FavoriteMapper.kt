@@ -9,12 +9,13 @@ import com.goldencrust.app.data.menu.dto.MenuItemDetailDto
 import com.goldencrust.app.domain.favorites.FavoriteItem
 
 // ---------- DTO -> Entity (знімок з мережі) ----------
-internal fun MenuItemDetailDto.toItemEntity() = FavoriteMenuItemEntity(
+internal fun MenuItemDetailDto.toItemEntity(addedAt: Long) = FavoriteMenuItemEntity(
     id = id,
     categoryId = categoryId,
     name = name,
     price = price,
     isAvailable = isAvailable,
+    addedAt = addedAt,
 )
 
 internal fun MenuItemDetailDto.toDetailEntity() = FavoriteDetailEntity(
