@@ -4,6 +4,9 @@ import androidx.room3.Dao
 import androidx.room3.Delete
 import androidx.room3.Query
 import androidx.room3.Upsert
+import androidx.room3.Transaction
+import com.goldencrust.app.data.local.relation.FavoriteWithDetail
+import com.goldencrust.app.data.local.relation.FavoriteWithImages
 import com.goldencrust.app.data.local.entity.FavoriteMenuItemEntity
 import kotlinx.coroutines.flow.Flow
 
@@ -26,4 +29,12 @@ interface FavoriteMenuItemDao {
 
     @Query("SELECT id FROM favorite_menu_items")
     fun observeIds(): Flow<List<Long>>
+
+    @Transaction
+    @Query("SELECT * FROM favorite_menu_items ORDER BY name")
+    fun observeFavoriteWithDetail(): Flow<List<FavoriteWithDetail>>
+
+    @Transaction
+    @Query("SELECT * FROM favorite_menu_items ORDER BY name")
+    fun observeFavoriteWithImages(): Flow<List<FavoriteWithImages>>
 }
