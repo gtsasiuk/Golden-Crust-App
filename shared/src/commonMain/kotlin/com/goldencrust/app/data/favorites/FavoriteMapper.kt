@@ -14,7 +14,7 @@ internal fun MenuItemDetailDto.toItemEntity(addedAt: Long) = FavoriteMenuItemEnt
     categoryId = categoryId,
     name = name,
     price = price,
-    isAvailable = isAvailable,
+    inStock = isAvailable,
     addedAt = addedAt,
 )
 
@@ -53,7 +53,7 @@ internal fun combineFavorites(
             categoryName = detail?.categoryName.orEmpty(),
             name = item.name,
             price = item.price,
-            isAvailable = item.isAvailable,
+            isAvailable = item.inStock,
             description = detail?.description,
             ingredients = detail?.ingredients,
             weightGrams = detail?.weightGrams,

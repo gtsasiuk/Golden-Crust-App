@@ -10,6 +10,6 @@ data class FavoriteMenuItemEntity(
     val categoryId: Long,
     val name: String,
     val price: Double,
-    val isAvailable: Boolean,
+    val inStock: Boolean,
     @ColumnInfo(defaultValue = "0") val addedAt: Long = 0L,
 )

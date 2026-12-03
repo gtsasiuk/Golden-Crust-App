@@ -45,7 +45,6 @@ class MigrationTest {
             )
         }
 
-        // Якщо міграція ручна, замініть emptyList() на listOf(ВАША_МІГРАЦІЯ_1_2)
         helper.runMigrationsAndValidate(2, emptyList()).useConnection { connection ->
             connection.prepare("SELECT name, addedAt FROM favorite_menu_items WHERE id = 1").use { st ->
                 assertTrue(st.step())
@@ -54,6 +53,48 @@ class MigrationTest {
             }
         }
     }
+
+    @Test
+    fun migrate2To3_dataKeptInRenamedColumn() = runTest {
+        helper.createDatabase(2).useConnection { connection ->
+            connection.execSQL(
+                "INSERT INTO favorite_menu_items (id, categoryId, name, price, isAvailable, addedAt) " +
+                        "VALUES (1, 10, 'Margherita', 199.0, 1, 12345)"
+            )
+            connection.execSQL(
+                "INSERT INTO favorite_menu_items (id, categoryId, name, price, isAvailable, addedAt) " +
+                        "VALUES (2, 10, 'Pepperoni', 229.0, 0, 12346)"
+            )
+            connection.execSQL(
+                "INSERT INTO favorite_details (menuItemId, categoryName, description, ingredients, weightGrams) " +
+                        "VALUES (1, 'Pizza', 'Classic', 'tomato, mozzarella', 450)"
+            )
+            connection.execSQL(
+                "INSERT INTO favorite_images (id, menuItemId, url, isPrimary, sortOrder) " +
+                        "VALUES (100, 1, 'http://img/1.png', 1, 0)"
+            )
+        }
+
+        helper.runMigrationsAndValidate(3, emptyList()).useConnection { connection ->
+            connection.prepare("SELECT inStock, addedAt FROM favorite_menu_items ORDER BY id").use { st ->
+                assertTrue(st.step())
+                assertEquals(1L, st.getLong(0))
+                assertEquals(12345L, st.getLong(1))
+                assertTrue(st.step())
+                assertEquals(0L, st.getLong(0))
+                assertEquals(12346L, st.getLong(1))
+            }
+            connection.prepare("SELECT COUNT(*) FROM favorite_details").use { st ->
+                assertTrue(st.step())
+                assertEquals(1L, st.getLong(0))
+            }
+            connection.prepare("SELECT COUNT(*) FROM favorite_images").use { st ->
+                assertTrue(st.step())
+                assertEquals(1L, st.getLong(0))
+            }
+        }
+    }
+
 }
 
 private inline fun <T> SQLiteConnection.useConnection(
