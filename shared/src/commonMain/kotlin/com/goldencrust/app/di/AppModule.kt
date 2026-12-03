@@ -3,6 +3,10 @@ package com.goldencrust.app.di
 import com.goldencrust.app.data.auth.AuthApi
 import com.goldencrust.app.data.auth.AuthRepositoryImpl
 import com.goldencrust.app.data.auth.KSafeTokenStorage
+import com.goldencrust.app.data.local.GoldenCrustDatabase
+import com.goldencrust.app.data.local.dao.FavoriteDetailDao
+import com.goldencrust.app.data.local.dao.FavoriteImageDao
+import com.goldencrust.app.data.local.dao.FavoriteMenuItemDao
 import com.goldencrust.app.data.network.API_CLIENT
 import com.goldencrust.app.data.network.AUTH_CLIENT
 import com.goldencrust.app.data.network.createApiHttpClient
@@ -45,6 +49,9 @@ val appModule = module {
     single<AuthRepository> { AuthRepositoryImpl(get(), get(), get(API_CLIENT)) }
     single { MenuApi(get(API_CLIENT)) }
     single<MenuRepository> { MenuRepositoryImpl(get()) }
+    single<FavoriteMenuItemDao> { get<GoldenCrustDatabase>().favoriteMenuItemDao() }
+    single<FavoriteDetailDao> { get<GoldenCrustDatabase>().favoriteDetailDao() }
+    single<FavoriteImageDao> { get<GoldenCrustDatabase>().favoriteImageDao() }
 
     factory { IsOnboardingCompletedUseCase(get()) }
     factory { SetOnboardingCompletedUseCase(get()) }
