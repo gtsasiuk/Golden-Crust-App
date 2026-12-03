@@ -37,6 +37,7 @@ import com.goldencrust.app.domain.favorites.ToggleFavoriteUseCase
 import com.goldencrust.app.domain.menu.GetMenuItemUseCase
 import com.goldencrust.app.domain.menu.GetMenuPageUseCase
 import com.goldencrust.app.domain.menu.MenuRepository
+import com.goldencrust.app.presentation.favorites.FavoritesViewModel
 import com.goldencrust.app.presentation.menu.MenuViewModel
 import com.russhwolf.settings.Settings
 import org.koin.core.module.dsl.viewModel
@@ -76,5 +77,6 @@ val appModule = module {
     viewModel { MainViewModel(get(), get()) }
     viewModel { HomeViewModel(get()) }
     viewModel { LoginViewModel(get(), get(), get()) }
-    viewModel { MenuViewModel(get(), get()) }
+    viewModel { MenuViewModel(get(), get(), get(), get()) }
+    viewModel { FavoritesViewModel(get()) }
 }

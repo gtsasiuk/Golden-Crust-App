@@ -6,6 +6,8 @@ import com.goldencrust.app.domain.menu.MenuItemDetail
 data class MenuState(
     val selectedItemId: Long? = null,
     val detail: DetailState = DetailState.Idle,
+    val favoriteIds: Set<Long> = emptySet(),
+    val togglingIds: Set<Long> = emptySet(),
 )
 
 sealed interface DetailState {

@@ -7,6 +7,6 @@ import com.goldencrust.app.data.local.entity.FavoriteMenuItemEntity
 
 data class FavoriteWithDetail(
     @Embedded val item: FavoriteMenuItemEntity,
-    @Relation(parentColumn = "id", entityColumn = "menuItemId")
+    @Relation(parentColumns = ["id"], entityColumns = ["menuItemId"])
     val detail: FavoriteDetailEntity?,
 )
