@@ -13,6 +13,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -60,7 +61,6 @@ private fun HomeContent(
     onToggleTheme: () -> Unit,
     onToggleLanguage: () -> Unit,
 ) {
-    // зберігає позицію скролу кожної вкладки під час перемикання
     val tabStateHolder = rememberSaveableStateHolder()
 
     Surface(color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
@@ -124,6 +124,13 @@ private fun HomeBottomBar(selected: HomeTab, onSelect: (HomeTab) -> Unit) {
             NavigationBarItem(
                 selected = tab == selected,
                 onClick = { onSelect(tab) },
+                colors = NavigationBarItemDefaults.colors(
+                    selectedIconColor = MaterialTheme.colorScheme.secondary,
+                    selectedTextColor = MaterialTheme.colorScheme.secondary,
+                    indicatorColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.20f),
+                    unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                ),
                 icon = {
                     Icon(
                         painter = painterResource(

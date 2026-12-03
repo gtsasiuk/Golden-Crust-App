@@ -45,6 +45,8 @@
     <string name="nav_favorites">Улюблені</string>
     <string name="favorites_title">Улюблені</string>
     <string name="favorites_empty">Ще немає улюблених страв</string>
+    <string name="favorite_add">Додати в улюблені</string>
+    <string name="favorite_remove">Прибрати з улюблені</string>
     <string name="favorites_error">Не вдалося завантажити улюблені</string>
 
     <string name="error_auth_invalid_credentials">Невірний логін або пароль</string>

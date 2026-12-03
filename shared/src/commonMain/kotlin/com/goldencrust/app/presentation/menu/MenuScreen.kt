@@ -295,7 +295,7 @@ private fun FavoriteButton(isFavorite: Boolean, isToggling: Boolean, onClick: ()
                     if (isFavorite) Res.drawable.ic_heart_filled else Res.drawable.ic_heart
                 ),
                 contentDescription = stringResource(
-                    if (isFavorite) Res.string.favorites_empty else Res.string.menu_empty
+                    if (isFavorite) Res.string.favorite_remove else Res.string.favorite_add
                 ),
                 tint = MaterialTheme.colorScheme.tertiary,
                 modifier = Modifier.size(24.dp),
