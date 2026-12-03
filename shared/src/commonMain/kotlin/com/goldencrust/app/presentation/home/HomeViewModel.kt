@@ -26,6 +26,7 @@ class HomeViewModel(
     fun onAction(action: HomeAction) {
         when (action) {
             HomeAction.Logout -> logoutUser()
+            is HomeAction.TabSelected -> _state.update { it.copy(selectedTab = action.tab) }
         }
     }
 

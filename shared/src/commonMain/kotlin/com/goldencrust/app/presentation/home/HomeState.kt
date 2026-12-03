@@ -1,3 +1,8 @@
 package com.goldencrust.app.presentation.home
 
-data class HomeState(val isLoggingOut: Boolean = false)
+enum class HomeTab { Menu, Favorites }
+
+data class HomeState(
+    val isLoggingOut: Boolean = false,
+    val selectedTab: HomeTab = HomeTab.Menu,
+)

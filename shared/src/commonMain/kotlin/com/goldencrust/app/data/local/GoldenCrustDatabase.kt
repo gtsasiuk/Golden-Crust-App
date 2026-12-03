@@ -1,0 +1,32 @@
+package com.goldencrust.app.data.local
+
+import androidx.room3.ConstructedBy
+import androidx.room3.Database
+import androidx.room3.RoomDatabase
+import androidx.room3.RoomDatabaseConstructor
+import com.goldencrust.app.data.local.dao.FavoriteDetailDao
+import com.goldencrust.app.data.local.dao.FavoriteImageDao
+import com.goldencrust.app.data.local.dao.FavoriteMenuItemDao
+import com.goldencrust.app.data.local.entity.FavoriteDetailEntity
+import com.goldencrust.app.data.local.entity.FavoriteImageEntity
+import com.goldencrust.app.data.local.entity.FavoriteMenuItemEntity
+
+@Database(
+    entities = [
+        FavoriteMenuItemEntity::class,
+        FavoriteDetailEntity::class,
+        FavoriteImageEntity::class,
+    ],
+    version = 1,
+)
+@ConstructedBy(GoldenCrustDatabaseConstructor::class)
+abstract class GoldenCrustDatabase : RoomDatabase() {
+    abstract fun favoriteMenuItemDao(): FavoriteMenuItemDao
+    abstract fun favoriteDetailDao(): FavoriteDetailDao
+    abstract fun favoriteImageDao(): FavoriteImageDao
+}
+
+@Suppress("KotlinNoActualForExpect")
+expect object GoldenCrustDatabaseConstructor : RoomDatabaseConstructor<GoldenCrustDatabase> {
+    override fun initialize(): GoldenCrustDatabase
+}

@@ -26,10 +26,14 @@ import com.goldencrust.app.domain.common.ApiError
 import com.goldencrust.app.domain.common.toApiError
 import com.goldencrust.app.domain.menu.MenuItem
 import com.goldencrust.app.domain.menu.MenuItemDetail
+import com.goldencrust.app.presentation.ui.ObserveEvents
 import com.goldencrust.app.presentation.ui.WindowLayout
 import com.goldencrust.app.presentation.ui.rememberWindowLayout
 import com.goldencrust.app.presentation.ui.toMessageRes
 import goldencrustapp.shared.generated.resources.*
+import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.getString
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -44,39 +48,60 @@ fun MenuScreen(
     val listState = rememberLazyListState()
     val isWide = rememberWindowLayout() == WindowLayout.Wide
     val onAction: (MenuAction) -> Unit = viewModel::onAction
+    val snackbarHostState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
 
-    when {
-        isWide -> Row(modifier.fillMaxSize()) {
-            MenuListPane(
+    ObserveEvents(viewModel.events) { event ->
+        when (event) {
+            is MenuEvent.ShowError -> scope.launch {
+                val message = getString(event.error.toMessageRes())
+                snackbarHostState.currentSnackbarData?.dismiss()
+                snackbarHostState.showSnackbar(message)
+            }
+        }
+    }
+
+    Box(modifier) {
+        when {
+            isWide -> Row(Modifier.fillMaxSize()) {
+                MenuListPane(
+                    lazyItems = lazyItems,
+                    listState = listState,
+                    state = state,
+                    selectedId = state.selectedItemId,
+                    onAction = onAction,
+                    headerActions = headerActions,
+                    modifier = Modifier.weight(0.45f).fillMaxHeight(),
+                )
+                MenuDetailPane(
+                    detail = state.detail,
+                    showBack = false,
+                    onAction = onAction,
+                    modifier = Modifier.weight(0.55f).fillMaxHeight(),
+                )
+            }
+
+            state.selectedItemId != null -> MenuDetailPane(
+                detail = state.detail,
+                showBack = true,
+                onAction = onAction,
+                modifier = Modifier.fillMaxSize(),
+            )
+
+            else -> MenuListPane(
                 lazyItems = lazyItems,
                 listState = listState,
-                selectedId = state.selectedItemId,
+                state = state,
+                selectedId = null,
                 onAction = onAction,
                 headerActions = headerActions,
-                modifier = Modifier.weight(0.45f).fillMaxHeight(),
-            )
-            MenuDetailPane(
-                detail = state.detail,
-                showBack = false,
-                onAction = onAction,
-                modifier = Modifier.weight(0.55f).fillMaxHeight(),
+                modifier = Modifier.fillMaxSize(),
             )
         }
 
-        state.selectedItemId != null -> MenuDetailPane(
-            detail = state.detail,
-            showBack = true,
-            onAction = onAction,
-            modifier = modifier.fillMaxSize(),
-        )
-
-        else -> MenuListPane(
-            lazyItems = lazyItems,
-            listState = listState,
-            selectedId = null,
-            onAction = onAction,
-            headerActions = headerActions,
-            modifier = modifier.fillMaxSize(),
+        SnackbarHost(
+            hostState = snackbarHostState,
+            modifier = Modifier.align(Alignment.BottomCenter).padding(16.dp),
         )
     }
 }
@@ -86,6 +111,7 @@ fun MenuScreen(
 private fun MenuListPane(
     lazyItems: LazyPagingItems<MenuItem>,
     listState: LazyListState,
+    state: MenuState,
     selectedId: Long?,
     onAction: (MenuAction) -> Unit,
     headerActions: @Composable RowScope.() -> Unit,
@@ -136,7 +162,7 @@ private fun MenuListPane(
                         )
                     }
 
-                else -> MenuList(lazyItems, listState, selectedId, onAction)
+                else -> MenuList(lazyItems, listState, state, selectedId, onAction)
             }
         }
     }
@@ -146,6 +172,7 @@ private fun MenuListPane(
 private fun MenuList(
     lazyItems: LazyPagingItems<MenuItem>,
     listState: LazyListState,
+    state: MenuState,
     selectedId: Long?,
     onAction: (MenuAction) -> Unit,
 ) {
@@ -172,7 +199,10 @@ private fun MenuList(
                 MenuItemCard(
                     item = item,
                     selected = item.id == selectedId,
+                    isFavorite = item.id in state.favoriteIds,
+                    isToggling = item.id in state.togglingIds,
                     onClick = { onAction(MenuAction.ItemClicked(item.id)) },
+                    onToggleFavorite = { onAction(MenuAction.ToggleFavorite(item.id)) },
                 )
             }
         }
@@ -192,7 +222,14 @@ private fun MenuList(
 }
 
 @Composable
-private fun MenuItemCard(item: MenuItem, selected: Boolean, onClick: () -> Unit) {
+private fun MenuItemCard(
+    item: MenuItem,
+    selected: Boolean,
+    isFavorite: Boolean,
+    isToggling: Boolean,
+    onClick: () -> Unit,
+    onToggleFavorite: () -> Unit,
+) {
     Card(
         onClick = onClick,
         shape = MaterialTheme.shapes.large,
@@ -242,6 +279,27 @@ private fun MenuItemCard(item: MenuItem, selected: Boolean, onClick: () -> Unit)
                     )
                 }
             }
+            FavoriteButton(isFavorite, isToggling, onToggleFavorite)
+        }
+    }
+}
+
+@Composable
+private fun FavoriteButton(isFavorite: Boolean, isToggling: Boolean, onClick: () -> Unit) {
+    IconButton(onClick = onClick, enabled = !isToggling) {
+        if (isToggling) {
+            CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
+        } else {
+            Icon(
+                painter = painterResource(
+                    if (isFavorite) Res.drawable.ic_heart_filled else Res.drawable.ic_heart
+                ),
+                contentDescription = stringResource(
+                    if (isFavorite) Res.string.favorite_remove else Res.string.favorite_add
+                ),
+                tint = MaterialTheme.colorScheme.tertiary,
+                modifier = Modifier.size(24.dp),
+            )
         }
     }
 }

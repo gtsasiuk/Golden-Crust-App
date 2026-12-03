@@ -41,6 +41,13 @@
     <string name="menu_ingredients">Ingredients</string>
     <string name="menu_weight">%1$d g</string>
     <string name="menu_calories">%1$d kcal</string>
+    <string name="nav_menu">Menu</string>
+    <string name="nav_favorites">Favorites</string>
+    <string name="favorites_title">Favorites</string>
+    <string name="favorites_empty">No favorite dishes yet</string>
+    <string name="favorite_add">Add to favorites</string>
+    <string name="favorite_remove">Remove from favorites</string>
+    <string name="favorites_error">Could not load favorites</string>
 
     <string name="error_auth_invalid_credentials">Incorrect username or password</string>
     <string name="error_auth_email_not_confirmed">Your email is not confirmed yet. Confirm it to sign in</string>

@@ -41,6 +41,13 @@
     <string name="menu_ingredients">Склад</string>
     <string name="menu_weight">%1$d г</string>
     <string name="menu_calories">%1$d ккал</string>
+    <string name="nav_menu">Меню</string>
+    <string name="nav_favorites">Улюблені</string>
+    <string name="favorites_title">Улюблені</string>
+    <string name="favorites_empty">Ще немає улюблених страв</string>
+    <string name="favorite_add">Додати в улюблені</string>
+    <string name="favorite_remove">Прибрати з улюблені</string>
+    <string name="favorites_error">Не вдалося завантажити улюблені</string>
 
     <string name="error_auth_invalid_credentials">Невірний логін або пароль</string>
     <string name="error_auth_email_not_confirmed">Email ще не підтверджено. Підтвердіть його, щоб увійти</string>
