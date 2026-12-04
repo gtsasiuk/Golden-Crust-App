@@ -8,5 +8,6 @@ fun getRoomDatabase(
     builder: RoomDatabase.Builder<GoldenCrustDatabase>,
 ): GoldenCrustDatabase = builder
     .setDriver(BundledSQLiteDriver())
+    .addMigrations(MIGRATION_3_4)
     .setQueryCoroutineContext(Dispatchers.IO)
     .build()

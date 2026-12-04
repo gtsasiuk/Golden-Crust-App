@@ -39,6 +39,10 @@ kotlin {
         val jvmMain by getting {
             dependencies {
                 implementation(libs.ktor.client.cio)
+                implementation(libs.androidx.room3.testing)
+                implementation(libs.junit)
+                implementation(libs.kotlin.testJunit)
+                implementation(libs.kotlinx.coroutines.test)
             }
         }
         androidMain.dependencies {

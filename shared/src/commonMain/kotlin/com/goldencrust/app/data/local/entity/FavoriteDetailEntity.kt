@@ -17,8 +17,8 @@ import androidx.room3.PrimaryKey
 )
 data class FavoriteDetailEntity(
     @PrimaryKey val menuItemId: Long,
-    val categoryName: String,
     val description: String?,
     val ingredients: String?,
     val weightGrams: Int?,
+    val calories: Int?,
 )

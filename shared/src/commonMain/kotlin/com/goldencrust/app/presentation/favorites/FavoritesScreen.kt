@@ -122,6 +122,13 @@ private fun FavoriteCard(item: FavoriteItem) {
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
+                item.calories?.let {
+                    Text(
+                        text = stringResource(Res.string.menu_calories, it),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
                 item.ingredients?.takeIf { it.isNotBlank() }?.let {
                     Text(
                         text = it,

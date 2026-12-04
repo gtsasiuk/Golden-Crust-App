@@ -10,5 +10,6 @@ data class FavoriteItem(
     val description: String?,
     val ingredients: String?,
     val weightGrams: Int?,
+    val calories: Int?,
     val imageUrl: String?,
 )
