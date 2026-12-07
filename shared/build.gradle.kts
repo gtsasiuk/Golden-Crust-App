@@ -39,10 +39,13 @@ kotlin {
         val jvmMain by getting {
             dependencies {
                 implementation(libs.ktor.client.cio)
+            }
+        }
+        val jvmTest by getting {
+            dependencies {
                 implementation(libs.androidx.room3.testing)
                 implementation(libs.junit)
                 implementation(libs.kotlin.testJunit)
-                implementation(libs.kotlinx.coroutines.test)
             }
         }
         androidMain.dependencies {
@@ -83,6 +86,9 @@ kotlin {
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
+            implementation(libs.kotlinx.coroutines.test)
+            implementation(libs.turbine)
+            implementation(libs.ktor.client.mock)
         }
     }
 }
